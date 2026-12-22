@@ -12,7 +12,7 @@
 
 ### [▶ Play The Decay of Meaning](https://prayasabhinav.github.io/games/decay-of-meaning/play/)
 
-On one screen or each on your own phone. No sign-in. Each game also has a page with its rules and print files: [3 Quarters](https://prayasabhinav.github.io/games/3-quarters/), [All or Nothing](https://prayasabhinav.github.io/games/all-or-nothing/), [Matbhed](https://prayasabhinav.github.io/games/matbhed/), [Blackpool](https://prayasabhinav.github.io/games/blackpool/) and [The Decay of Meaning](https://prayasabhinav.github.io/games/decay-of-meaning/).
+On one screen or each on your own phone. No sign-in. Each game also has a page with its rules, and all but All or Nothing have print files: [3 Quarters](https://prayasabhinav.github.io/games/3-quarters/), [All or Nothing](https://prayasabhinav.github.io/games/all-or-nothing/), [Matbhed](https://prayasabhinav.github.io/games/matbhed/), [Blackpool](https://prayasabhinav.github.io/games/blackpool/) and [The Decay of Meaning](https://prayasabhinav.github.io/games/decay-of-meaning/).
 
 Games I designed, with their rules and the files to print and play them.
 
@@ -50,10 +50,8 @@ The game's page: https://prayasabhinav.github.io/games/all-or-nothing/
 | [`all-or-nothing-about.md`](all-or-nothing/all-or-nothing-about.md) | What the game is |
 | [`rules/all-or-nothing-rules.md`](all-or-nothing/rules/all-or-nothing-rules.md) | The rules, with three worked examples |
 | [`rules/all-or-nothing-rules.pdf`](all-or-nothing/rules/all-or-nothing-rules.pdf) | The printed rules |
-| [`print/all-or-nothing-cards.pdf`](all-or-nothing/print/all-or-nothing-cards.pdf) | All 48 cards, one to a page |
-| [`print/all-or-nothing-card-back.pdf`](all-or-nothing/print/all-or-nothing-card-back.pdf) | The back of every card |
-| [`print/all-or-nothing-print-and-setup.md`](all-or-nothing/print/all-or-nothing-print-and-setup.md) | How many of each card to print |
 | [`photos/all-or-nothing-photo-front.jpg`](all-or-nothing/photos/all-or-nothing-photo-front.jpg) | The boxed game |
+| [`all-or-nothing-licence.txt`](all-or-nothing/all-or-nothing-licence.txt) | Its licence: free to play in a browser, not open |
 
 ## Matbhed
 
@@ -77,4 +75,4 @@ Each game can also be played in a browser, free and with no sign-in, on one scre
 
 ## Licence
 
-3 Quarters, Matbhed, Blackpool and The Decay of Meaning are under Creative Commons Attribution 4.0. All or Nothing carries no licence.
+3 Quarters, Matbhed, Blackpool and The Decay of Meaning are under Creative Commons Attribution 4.0. All or Nothing is not under an open licence and has no print files: it is free to play in a browser, and I may withdraw that permission, for example if the game is sold. Its terms are in [`all-or-nothing-licence.txt`](all-or-nothing/all-or-nothing-licence.txt).
