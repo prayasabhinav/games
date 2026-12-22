@@ -98,7 +98,7 @@ button.quiet { background: transparent; box-shadow: none; border-color: var(--gr
 .board { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 10px 28px; align-items: center; margin: 8px 0; }
 #pizzas { display: flex; justify-content: center; gap: 8px; }
 #pizzas svg { width: min(330px, 86vw); height: auto; display: block; }
-#pizzas .slice > path { display: none; }
+#pizzas .slice > path, .fan .slice > path { display: none; }
 #pizzas.two svg { width: min(260px, 44vw); }
 .slice .food { opacity: 0; transform: scale(.5); transform-origin: 110px 110px; transition: opacity .35s ease, transform .4s ease; }
 .slice.on .food { opacity: 1; transform: none; }
@@ -694,7 +694,18 @@ function renderSetup() {
   for (const b of document.querySelectorAll('#mode button')) b.setAttribute('aria-pressed', b.dataset.v === setup.mode);
   for (const b of document.querySelectorAll('#face button')) b.setAttribute('aria-pressed', b.dataset.v === setup.face);
   $('#joined').textContent = `${net.note} ${net.guests.length ? `Joined: ${net.guests.map(g => g.name).join(', ')}.` : 'Nobody has joined yet.'}`.trim();
+  drawFan();
   lobby();
+}
+
+// the picture beside Set the table: a whole pizza and a fan of cards written as the Cards choice
+function drawFan() {
+  const game = G;
+  G = { face: setup.face };
+  $('#fan').innerHTML = pizzaSVG() + [{ kind: 'green', v: 2 }, { kind: 'red', v: 3 }, { kind: 'black', v: 5 }, { kind: 'house', v: 0 }, { kind: 'double', v: 0 }]
+    .map((c, i) => `<div class="fan-card" style="transform:rotate(${(i - 2) * 11}deg) translateY(${Math.abs(i - 2) * 9}px)">${cardSVG(c)}</div>`).join('');
+  G = game;
+  $('#fan').querySelectorAll('.slice').forEach(s => s.classList.add('on'));
 }
 
 $('#np').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setup.n = +b.dataset.n; renderSetup(); } });
@@ -1053,9 +1064,6 @@ if (room) {
 
 renderSetup();
 $('#cover-cards').innerHTML = backSVG().repeat(4);
-$('#fan').innerHTML = pizzaSVG() + [{ kind: 'green', v: 2 }, { kind: 'red', v: 3 }, { kind: 'black', v: 5 }, { kind: 'house', v: 0 }, { kind: 'double', v: 0 }]
-  .map((c, i) => `<div class="fan-card" style="transform:rotate(${(i - 2) * 11}deg) translateY(${Math.abs(i - 2) * 9}px)">${cardSVG(c)}</div>`).join('');
-$('#fan').querySelectorAll('.slice').forEach((s, i) => s.classList.toggle('on', i < 7));
 </script>
 </body>
 </html>
