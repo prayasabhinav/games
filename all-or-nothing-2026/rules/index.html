@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All or Nothing: rules, 2026 edition</title>
+<style>
+/* One sheet, 186 x 255 mm: it fits inside A4 (210 x 297) and US Letter (216 x 279) with 12 mm margins, so neither scales it. */
+@page { margin: 12mm; }
+:root { --ink: #1f1f1f; --soft: #5a5a5a; --added: #e6f0f7; --added-edge: #6f9cc4; }
+* { box-sizing: border-box; }
+html { background: #e9eae6; }
+body { margin: 0; color: var(--ink); font: 9.2pt/1.33 "Iowan Old Style", Palatino, Georgia, serif; }
+.sheet { width: 186mm; height: 255mm; overflow: hidden; margin: 12mm auto; padding: 0; background: #fff; outline: 12mm solid #fff; }
+header { display: flex; align-items: baseline; gap: 5mm; border-bottom: .3mm solid var(--ink); padding-bottom: 2mm; margin-bottom: 3mm; }
+h1 { font-size: 22pt; font-weight: 500; margin: 0; letter-spacing: -.01em; }
+header p { margin: 0; }
+header .tag { font-style: italic; }
+header .sub { margin-left: auto; text-align: right; }
+.cols { column-count: 3; column-gap: 5mm; }
+h2 { font-size: 10.4pt; font-weight: 700; margin: 2.6mm 0 1mm; break-after: avoid; }
+h2:first-child { margin-top: 0; }
+.next-col { break-before: column; margin-top: 0; }
+ol { margin: 0 0 0 4.2mm; padding: 0; }
+li { margin: 0 0 .9mm; padding-left: .6mm; }
+p { margin: 0 0 1.2mm; }
+.mood p { padding-left: 2.4mm; border-left: .4mm solid #bbb; }
+.added { background: var(--added); border-left: .8mm solid var(--added-edge); padding: 1.6mm 2mm 1.2mm; margin: 2mm 0; break-inside: avoid; }
+.added h2 { margin-top: 0; }
+.mark { background: var(--added); padding: 0 1mm; }
+.examples { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5mm 4mm; margin-top: 2.5mm; border-top: .3mm solid var(--ink); padding-top: 2mm; }
+.examples h2 { grid-column: 1 / -1; margin: 0; }
+figure { margin: 0; }
+.sum { display: flex; align-items: center; justify-content: center; gap: 1.6mm; font-size: 15pt; height: 18mm; }
+.sum svg { height: 16mm; width: auto; border-radius: 1mm; outline: .2mm solid #999; }
+.bubble { display: block; width: max-content; margin: 0 auto 1mm; padding: .5mm 2mm; border: .3mm solid var(--ink); border-radius: 2mm; font-size: 9pt; }
+.sum > span { display: flex; flex-direction: column; align-items: center; }
+.choice { font-size: 7.5pt; line-height: 1; margin-bottom: .4mm; }
+.step { font-size: 7.5pt; line-height: 1; margin-top: .5mm; }
+figcaption { font-style: italic; font-size: 8.8pt; text-align: center; margin-top: 1.2mm; }
+figure.added { margin: 0; padding: 0 1.5mm 1mm; }
+.frac-ex .sum { font-size: 10.5pt; gap: 1mm; white-space: nowrap; }
+footer { margin-top: 2.5mm; font-size: 8pt; }
+footer.added { margin-bottom: 0; }
+@media print {
+  html { background: none; }
+  .sheet { margin: 0; outline: none; }
+}
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet">
+  <header>
+    <h1>All or Nothing</h1>
+    <p class="tag">Play a slice, win a pizza!</p>
+    <p class="sub">A simple 2-4 player addition game<br><span class="mark">Rules, 2026 edition</span></p>
+  </header>
+
+  <div class="cols">
+    <h2>Party scene</h2>
+    <ol>
+      <li>There is a 12-slice pizza on the table. All the players want the entire pizza to themselves.</li>
+      <li>Each player can add or subtract slices by playing a card.</li>
+      <li>The player to complete 12 slices gets the whole pizza.</li>
+    </ol>
+
+    <h2>Type of cards</h2>
+    <ol>
+      <li><b>Green cards:</b> can be used to add slices.</li>
+      <li><b>Red cards:</b> can be used to subtract slices. By playing a red card you remove slices from the pizza.</li>
+      <li><b>Black cards:</b> can be used to add or subtract as you wish, you have to speak out while playing the card.</li>
+    </ol>
+
+    <h2>Extra hungry cards</h2>
+    <ol start="4">
+      <li><b>Double-order card:</b> If a player plays the double-order card, it means the players have to complete 24 slices to win the round.</li>
+      <li><b>On the house card:</b> If a player plays this card, it means they have a special coupon for that round. If they can complete the pizza they will get double points of the number of cards there are in the center. In case another player completes the pizza, this card expires and becomes useless for the player who played it.</li>
+    </ol>
+
+    <h2 class="next-col">The Game begins</h2>
+    <ol>
+      <li>Players hold 4 cards in their hands. Other cards are in the deck.</li>
+      <li>Players play one card and pick one card from the deck.</li>
+      <li>Start the game with any green card. You can play a green card to add slices to the pizza.</li>
+      <li>By playing a red card you remove slices from the pizza.</li>
+      <li>The black cards can be used both ways: to add or remove as you speak out while playing.</li>
+      <li>After playing a card, you speak out the number of pizza slices left in the center.</li>
+      <li>Whoever completes the 12-slices wins the round.</li>
+      <li>After every round, count all the cards in the center. The number of cards is the score of the player who played the last turn and completed the pizza.</li>
+      <li>Apart from the cards in player’s hands, the other cards are shuffled and the next round begins.</li>
+      <li>The number of pizza slices cannot be less than 0 or more than 12 (except for when the double-order card is played).</li>
+      <li>The game can continue till you are full with pizzas!</li>
+    </ol>
+
+    <h2>Game-play Toppings</h2>
+    <div class="mood">
+      <p>The game can be played in two ways depending on your mood</p>
+      <p><b>Simple</b>: Hold 4 cards in your hand. Experience the joy of quick addition and subtraction (without knowing the other player’s cards). Suitable for kids and those who can’t wait long for their pizza.</p>
+      <p><b>Challenge</b>: Place your 4 cards face-up, for other players to see. Knowing everyone’s card means you have to plan ahead to win, but it also means more points.</p>
+    </div>
+
+    <section class="added">
+      <h2>Fractions deck</h2>
+      <p>The box holds two decks, slices and fractions, with the same cards. Play with either one. Every rule stays the same.</p>
+      <p>In the fractions deck, each number card is written as a share of the 12-slice pizza. 1 slice is 1/12, 2 slices are 1/6, 3 are 1/4, 4 are 1/3, 5 are 5/12, 6 are 1/2 and 7 are 7/12. Where the rules say slices, count twelfths. Twelve slices make one whole, and twenty-four make two.</p>
+      <p>Say the count in twelfths, and never make it simpler. A 1/4 card counts as&nbsp;3/12, so 7/12&nbsp;+&nbsp;1/4&nbsp;=&nbsp;10/12, not&nbsp;5/6.</p>
+      <p>A complete pizza is 12/12, one&nbsp;whole.</p>
+      <p>After the double-order card, the pizza needs two wholes. Above one whole, the count reads 1&nbsp;and&nbsp;1/12, 1&nbsp;and&nbsp;2/12, 1&nbsp;and&nbsp;3/12, and so on up to two wholes.</p>
+    </section>
+  </div>
+
+  <div class="examples">
+    <h2>Examples</h2>
+    <figure>
+      <span class="bubble">5 + 2 = 7</span>
+      <div class="sum"><svg viewBox="0 0 630 880" role="img" aria-label="black ±5">
+    <rect width="630" height="880" fill="#1d1d1d"/>
+    <path d="M0,880 L0,520 L360,880 Z" fill="#2f6b2f"/><path d="M630,880 L630,520 L270,880 Z" fill="#d0464a"/>
+    <path d="M0,0 H470 L0,470 Z" fill="#ffffff"/>
+    <text x="40" y="112" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="76" fill="#222">±5</text>
+    <circle cx="315" cy="500" r="190" fill="#ffffff"/>
+    <text x="315" y="580" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="240" fill="#222">5</text>
+  </svg>+<svg viewBox="0 0 630 880" role="img" aria-label="green +2">
+    <rect width="630" height="880" fill="#2f6b2f"/>
+    
+    <path d="M0,0 H470 L0,470 Z" fill="#ffffff"/>
+    <text x="40" y="112" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="76" fill="#2f6b2f">+2</text>
+    <circle cx="315" cy="500" r="190" fill="#ffffff"/>
+    <text x="315" y="580" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="240" fill="#2f6b2f">2</text>
+  </svg>= 7</div>
+      <figcaption>Example 1: If the first card in the play space is green 5, and player 2 plays a green 2 card, they say “5+2=7”</figcaption>
+    </figure>
+    <figure>
+      <span class="bubble">7 − 3 = 4</span>
+      <div class="sum">7 − <svg viewBox="0 0 630 880" role="img" aria-label="red −3">
+    <rect width="630" height="880" fill="#d0464a"/>
+    
+    <path d="M0,0 H470 L0,470 Z" fill="#ffffff"/>
+    <text x="40" y="112" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="76" fill="#d0464a">−3</text>
+    <circle cx="315" cy="500" r="190" fill="#ffffff"/>
+    <text x="315" y="580" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="240" fill="#d0464a">3</text>
+  </svg>= 4</div>
+      <figcaption>Example 2: As the current count of the pizza slices is 7, player 3 plays a red 3 card, they say, “7−3=4.”</figcaption>
+    </figure>
+    <figure>
+      <span class="bubble">4 + 4 = 8</span>
+      <div class="sum">4 + <span><span class="choice">Choice: +4</span><svg viewBox="0 0 630 880" role="img" aria-label="black ±4">
+    <rect width="630" height="880" fill="#1d1d1d"/>
+    <path d="M0,880 L0,520 L360,880 Z" fill="#2f6b2f"/><path d="M630,880 L630,520 L270,880 Z" fill="#d0464a"/>
+    <path d="M0,0 H470 L0,470 Z" fill="#ffffff"/>
+    <text x="40" y="112" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="76" fill="#222">±4</text>
+    <circle cx="315" cy="500" r="190" fill="#ffffff"/>
+    <text x="315" y="580" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="240" fill="#222">4</text>
+  </svg></span>= 8</div>
+      <figcaption>Example 3: The current count of pizza slices is 4. Player 4 has a wild card which is both green or red 4. They choose to play the green 4 card and say “4+4=8.”</figcaption>
+    </figure>
+    <figure class="added frac-ex">
+      <span class="bubble">7/12 + 1/4 = 10/12</span>
+      <div class="sum">7/12 + <span><svg viewBox="0 0 630 880" role="img" aria-label="green +1/4">
+    <rect width="630" height="880" fill="#2f6b2f"/>
+    
+    <path d="M0,0 H470 L0,470 Z" fill="#ffffff"/>
+    <text x="40" y="112" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="76" fill="#2f6b2f">+1/4</text>
+    <circle cx="315" cy="500" r="190" fill="#ffffff"/>
+    <text x="315" y="465" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="150" fill="#2f6b2f">1</text>
+    <path d="M225,500 H405" stroke="#2f6b2f" stroke-width="12" stroke-linecap="round"/>
+    <text x="315" y="640" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="150" fill="#2f6b2f">4</text>
+  </svg><span class="step">= 3/12</span></span> = 10/12</div>
+      <figcaption>With the fractions deck.</figcaption>
+    </figure>
+  </div>
+
+  <footer class="added">The shaded parts were added in 2026. Everything else is the 2020 rules as written. The examples are drawn with the 2026 slices cards.</footer>
+</div>
+
+</body>
+</html>

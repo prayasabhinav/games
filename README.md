@@ -56,6 +56,7 @@ The game's page: https://prayasabhinav.github.io/games/all-or-nothing/
 | [`photos/all-or-nothing-photo-front.jpg`](all-or-nothing/photos/all-or-nothing-photo-front.jpg) | The boxed game |
 | [`all-or-nothing-licence.txt`](all-or-nothing/all-or-nothing-licence.txt) | Its licence: free to play in a browser, not an open licence; it covers the 2026 edition too |
 | [`all-or-nothing-2026/index.html`](all-or-nothing-2026/index.html) | The 2026 edition, which plays in a browser: https://prayasabhinav.github.io/games/all-or-nothing-2026/ |
+| [`all-or-nothing-2026/rules/index.html`](all-or-nothing-2026/rules/index.html) | The 2026 edition's rules on one page, which prints on A4 or Letter: https://prayasabhinav.github.io/games/all-or-nothing-2026/rules/ |
 
 ## Matbhed
 
