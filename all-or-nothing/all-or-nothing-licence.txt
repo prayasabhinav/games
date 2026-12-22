@@ -2,11 +2,11 @@ All or Nothing: licence
 
 Copyright © 2020, 2026 Prayas Abhinav. All rights reserved, except as written below.
 
-This covers All or Nothing, a card game I designed in 2020: its name, its cards, its rules (rules/), the pictures on its page (photos/ and page/) and the version that plays in a browser (play/).
+This covers All or Nothing, a card game I designed in 2020: its name, its cards, its rules (rules/), the pictures on its page (photos/ and page/) and the version that plays in a browser (play/). It also covers the game's 2026 edition, which plays in a browser from the folder all-or-nothing-2026/ beside this one.
 
-You may, free of charge, play it in a browser at https://prayasabhinav.github.io/games/all-or-nothing/play/, and read its rules and print them for the people you play with.
+You may, free of charge, play it in a browser at https://prayasabhinav.github.io/games/all-or-nothing/play/, and its 2026 edition at https://prayasabhinav.github.io/games/all-or-nothing-2026/, and read its rules and print them for the people you play with.
 
-You may not, without my permission in writing, print or sell the cards, sell the game, change the files in this folder or pass on copies of them, or put the cards or the browser version on another site or in another product.
+You may not, without my permission in writing: print or sell the cards; sell the game; change the files in this folder or in all-or-nothing-2026/, or pass on copies of them; or put the cards or either browser version on another site or in another product.
 
 I may withdraw this permission, in whole or in part, for example when a publisher takes the game over to make and sell it.
 
